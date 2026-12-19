@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Star Guardian Orianna GX Mod Addon</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <svg class="mark" viewBox="-10 -10 20 20" aria-hidden="true">
+      <path d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z"/>
+    </svg>
+    <h1>Star Guardian Orianna <span>GX Mod Addon</span></h1>
+  </header>
+
+  <ul class="switches">
+    <li>
+      <input type="checkbox" role="switch" id="clickSparkles" data-key="clickSparkles" aria-describedby="clickSparkles-hint">
+      <label for="clickSparkles">Click sparkles</label>
+      <p class="hint" id="clickSparkles-hint">A burst of stars wherever you click</p>
+    </li>
+    <li>
+      <input type="checkbox" role="switch" id="cursorTrail" data-key="cursorTrail" aria-describedby="cursorTrail-hint">
+      <label for="cursorTrail">Stardust cursor trail</label>
+      <p class="hint" id="cursorTrail-hint">Tiny blue stars follow your mouse</p>
+    </li>
+    <li>
+      <input type="checkbox" role="switch" id="typingSparkles" data-key="typingSparkles" aria-describedby="typingSparkles-hint">
+      <label for="typingSparkles">Typing sparkles</label>
+      <p class="hint" id="typingSparkles-hint">A twinkle on every key you type</p>
+    </li>
+    <li>
+      <input type="checkbox" role="switch" id="scrollTop" data-key="scrollTop" aria-describedby="scrollTop-hint">
+      <label for="scrollTop">Star scroll-to-top button</label>
+      <p class="hint" id="scrollTop-hint">A corner star that glides you back up</p>
+    </li>
+    <li>
+      <input type="checkbox" role="switch" id="loadStar" data-key="loadStar" aria-describedby="loadStar-hint">
+      <label for="loadStar">Page-load shooting star</label>
+      <p class="hint" id="loadStar-hint">A streak across the top as pages load</p>
+    </li>
+  </ul>
+
+  <p class="note">Changes apply to open tabs right away.</p>
+
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

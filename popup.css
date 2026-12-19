@@ -1,0 +1,200 @@
+/* Star Guardian Orianna GX Mod Addon: toolbar popup.
+   Colors follow the GX mod's "Star Guardian Blue" theme; the switch knobs are the same
+   four-point star the click sparkles draw. */
+
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 400;
+  src: url('fonts/Nunito-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 600;
+  src: url('fonts/Nunito-SemiBold.ttf') format('truetype');
+}
+
+:root {
+  --night: #121c36;          /* GX theme secondary base */
+  --starlight: #5cbbff;      /* GX theme accent */
+  --text: #e8f1ff;
+  --muted: #93a6cc;
+  --hairline: rgba(147, 166, 204, 0.14);
+  --track-off: #202d54;
+  --track-edge: #33467c;
+  --track-on: #2b6fd6;
+  --star-off: #8a9cc4;
+  --star-on: #ffffff;
+  --ease: cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 300px;
+  background: var(--night);
+  color: var(--text);
+  font: 400 14px/1.35 'Nunito', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---- header ---- */
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: var(--starlight);
+  filter: drop-shadow(0 0 4px rgba(92, 187, 255, 0.7));
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---- switch rows ---- */
+
+.switches {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.switches li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label switch'
+    'hint  switch';
+  column-gap: 16px;
+  align-items: center;
+  padding: 9px 16px;
+}
+
+.switches li:hover { background: rgba(120, 170, 255, 0.06); }
+
+.switches label {
+  grid-area: label;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The whole row flips the switch, not just the words. */
+.switches label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.hint {
+  grid-area: hint;
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---- the star switch ---- */
+
+input[role='switch'] {
+  grid-area: switch;
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: var(--track-off);
+  box-shadow: inset 0 0 0 1px var(--track-edge);
+  cursor: pointer;
+}
+
+/* glow behind the star, shown when on */
+input[role='switch']::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 210, 255, 0.75), rgba(92, 187, 255, 0) 65%);
+  opacity: 0;
+}
+
+/* the four-point star knob */
+input[role='switch']::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--star-off);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+input[role='switch']:checked {
+  background: var(--track-on);
+  box-shadow: inset 0 0 0 1px rgba(140, 210, 255, 0.45);
+}
+
+input[role='switch']:checked::before {
+  opacity: 1;
+  transform: translateX(18px);
+}
+
+input[role='switch']:checked::after {
+  background: var(--star-on);
+  transform: translateX(18px) rotate(90deg);
+}
+
+input[role='switch']:focus-visible {
+  outline: 2px solid var(--starlight);
+  outline-offset: 3px;
+}
+
+/* Animate only after the saved state has loaded (popup.js adds .ready). */
+.ready input[role='switch'] {
+  transition: background-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.ready input[role='switch']::before,
+.ready input[role='switch']::after {
+  transition: transform 320ms var(--ease), opacity 220ms var(--ease), background-color 220ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ready input[role='switch'],
+  .ready input[role='switch']::before,
+  .ready input[role='switch']::after {
+    transition: none;
+  }
+}
+
+/* ---- footer note ---- */
+
+.note {
+  margin: 0;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--muted);
+}
