@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Star Guardian Orianna GX Mod Addon",
-  "version": "1.1.0",
+  "version": "1.2.3",
   "description": "Starlight effects for web pages, each with its own on/off switch. Companion to the Star Guardian Orianna GX mod.",
   "author": "xReformed",
   "developer": {
@@ -31,7 +31,11 @@
         "settings.js",
         "stars.js",
         "sparkles.js",
-        "typing.js"
+        "trail.js",
+        "orb.js",
+        "typing.js",
+        "selection.js",
+        "starfield.js"
       ],
       "all_frames": true,
       "match_origin_as_fallback": true,

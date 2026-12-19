@@ -1,14 +1,18 @@
 // Settings shared by the toolbar popup and the page effects.
-// Each effect has one on/off switch, saved in the browser's extension storage. All start on.
+// Each effect has one on/off switch, saved in the browser's extension storage.
+// All start on except the orb companion and the twinkling stars, which are on screen all the time
+// and so wait to be asked for.
 (() => {
   if (globalThis.SG_SETTINGS) return;
 
   const DEFAULTS = Object.freeze({
     clickSparkles: true,
     cursorTrail: true,
+    orb: false,
     typingSparkles: true,
-    scrollTop: true,
+    selectionSparkles: true,
     loadStar: true,
+    starfield: false,
   });
 
   // Calls fn(on) once the saved value of `key` has loaded, then again whenever it changes
