@@ -1,12 +1,12 @@
 // Orb companion: a small winged ball, after Orianna's Ball, that floats along with the cursor.
 // It's drawn as a 3D model: a teal sphere with an owl-like face (gold eyes and brows, a pale
 // diamond and a gold beak), a white band round its lower half, and white wings on white caps at
-// its sides. It turns to look at the cursor, trails a little behind as you move and circles the
-// cursor when you stop. Its eyes are open while the cursor moves; when the cursor rests, it closes
-// them and dozes. While it's on screen it bobs, sways, flaps its wings and glances about, and
-// light glints off its diamond and eyes. When you click, it pulses and lets out a few stars.
-// After a while without movement it stops circling and hovers in place, and it fades out when
-// the cursor leaves the page.
+// its sides. It stays close to the cursor, like a pet on your shoulder: it trails a little behind
+// as you move, and when you stop it settles on its perch just beside the arrow's tip. It turns to
+// look at the cursor while its eyes are open; when the cursor rests, it closes them and dozes.
+// While it's on screen it bobs, sways, flaps its wings and glances about, and light glints off its
+// diamond and eyes. When you click, it pulses and lets out a few stars. It fades out when the
+// cursor leaves the page.
 // Only the top page draws it, so there's never more than one. It never blocks clicks.
 (() => {
   if (window.__sgOrb) return;
@@ -20,10 +20,9 @@
     return;
 
   const SIZE = 32;
-  const DISTANCE = 46;
-  const FOLLOW_MS = 110;
-  const ORBIT_SECONDS = 4;
-  const REST_AFTER_MS = 30000;
+  const DISTANCE = 30;
+  const PERCH = -20;
+  const FOLLOW_MS = 70;
   const SLEEP_AFTER_MS = 1200;
   const TURN = 30;
   const TILT = 18;
@@ -548,7 +547,8 @@
   let cursor = null;
   let pos = null;
   // Where around the cursor the orb sits, in radians: 0 is to the right, PI / 2 is below.
-  let angle = Math.PI * 0.75;
+  // It starts on its perch.
+  let angle = PERCH * RAD;
   // The cursor's recent speed and direction, in pixels per millisecond.
   let vx = 0;
   let vy = 0;
@@ -571,11 +571,12 @@
       const behind = Math.atan2(-vy, -vx);
       angle += turn(behind, angle) * (1 - Math.exp(-dt / 180));
     } else {
-      // Still: circle the cursor.
-      angle += (TAU / (ORBIT_SECONDS * 1000)) * dt;
+      // Still: go round to its perch beside the arrow's tip and settle there.
+      angle += turn(PERCH * RAD, angle) * (1 - Math.exp(-dt / 250));
     }
 
-    // A slightly flattened circle reads as an orbit seen from a little above.
+    // It keeps to a slightly flattened circle round the cursor, so it goes round the tip to get
+    // from one side to the other instead of crossing over it.
     const targetX = cursor.x + Math.cos(angle) * DISTANCE;
     const targetY = cursor.y + Math.sin(angle) * DISTANCE * 0.7;
     const ease = 1 - Math.exp(-dt / FOLLOW_MS);
@@ -597,7 +598,8 @@
   // Turn to look at the cursor, glancing about a little. As its eyes close it stops watching
   // the cursor and bows its head a little, as if dozing.
   function look(dt, now) {
-    const toward = (d, most) => most * RAD * Math.tanh(d / 60);
+    // Measured against its distance from the cursor, so it turns as far whether it sits near or far.
+    const toward = (d, most) => most * RAD * Math.tanh(d / (Math.max(DISTANCE, 20) * 1.3));
     const awake = 1 - drowsy;
     const wantYaw = toward(cursor.x - pos.x, TURN) * awake + 0.12 * Math.sin(now / 1900);
     const wantPitch =
@@ -610,8 +612,7 @@
   function tick(now) {
     const dt = Math.min(now - lastFrame, 50);
     lastFrame = now;
-    // No movement for a while: stop circling and hover in place, still dozing and flapping.
-    if (now - lastMoveAt < REST_AFTER_MS) follow(dt, now);
+    follow(dt, now);
     blink(dt, now);
     look(dt, now);
     draw(now);
@@ -674,7 +675,7 @@
     "pointerdown",
     (e) => {
       if (!enabled || !e.isTrusted || e.button !== 0 || !pos) return;
-      // A click counts as activity, so a hovering orb starts circling again.
+      // A click counts as activity, so a dozing orb opens its eyes.
       lastMoveAt = performance.now();
       wake();
       pulse.animate(

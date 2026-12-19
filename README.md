@@ -1,4 +1,4 @@
-# Star Guardian Orianna GX Mod Addon
+# Star Guardian Orianna GX Extension
 
 A small browser extension that adds starlight effects to web pages, like a burst of blue stars wherever you click and a twinkle on each letter as you type it.
 Made as an optional companion to the [Star Guardian Orianna Opera GX mod](https://github.com/xReformed/sg-orianna-gx).
@@ -9,8 +9,9 @@ Made as an optional companion to the [Star Guardian Orianna Opera GX mod](https:
 - Stars spin, drift and fade out in about half a second
 - A stardust trail: tiny blue stars drift off the cursor as you move it. The faster you move, the more stars.
 - An optional orb companion, after Orianna's Ball: a small 3D teal ball with an owl-like face (gold
-  eyes and brows, a pale diamond and a gold beak), a white band and white wings. It turns to look at
-  your cursor, trails a little behind it, slowly circles it when you stop, and pulses and lets out a
+  eyes and brows, a pale diamond and a gold beak), a white band and white wings. It stays close to
+  your cursor, like a pet on your shoulder: it trails a little behind as you move, and when you stop
+  it settles just beside the arrow's tip. It turns to look at your cursor, and pulses and lets out a
   few blue and gold stars when you click. Its eyes are open while you move the mouse; when you stop,
   it closes them and dozes until you move again. While it's on screen it bobs, sways, flaps its wings
   and glances about, and light glints off its diamond and eyes. (Off until you switch it on.)
@@ -18,6 +19,9 @@ Made as an optional companion to the [Star Guardian Orianna Opera GX mod](https:
   Deleting or starting a new line twinkles at the text cursor instead.
 - Selection stardust: when you select text, a few stars sparkle along the highlight, sweeping through it
   in reading order. Goes with the GX mod's blue text selection.
+- A page-load shooting star: as a page loads, a star streaks along the top edge shedding stardust.
+  It creeps along while the page is loading and dashes off the right edge once it's done. Sites that
+  change pages without a full reload, like YouTube or GitHub, get a quick streak for each new page.
 - Optional twinkling stars: small Star Guardian stars that pop up at random spots around the edges
   of every page, twinkle, fade out and appear somewhere new (off until you switch them on)
 - Also works inside embedded frames, such as comment widgets, rich-text editors and embedded videos
@@ -30,17 +34,17 @@ Made as an optional companion to the [Star Guardian Orianna Opera GX mod](https:
 
 1. Download or clone this repository:
    ```
-   git clone https://github.com/xReformed/sg-click-sparkles.git
+   git clone https://github.com/xReformed/Star-Guardian-Orianna-GX-Extension.git
    ```
 2. In Opera GX, open `opera:extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `sg-click-sparkles` folder (the one with `manifest.json`).
+3. Click **Load unpacked** and select the `Star-Guardian-Orianna-GX-Extension` folder (the one with `manifest.json`).
 4. Refresh any open web pages and click around.
 
 Also works in other Chromium-based browsers (Chrome, Edge, Brave) through their extensions page.
 
 ## Turning effects on or off
 
-Click the addon's star icon in the toolbar (if you don't see it, open the extensions menu and pin it).
+Click the extension's star icon in the toolbar (if you don't see it, open the extensions menu and pin it).
 Flip any switch to turn that effect on or off. Changes apply to open tabs right away, with no reload,
 and are remembered for next time.
 
@@ -73,9 +77,8 @@ Orb companion: open `orb.js` and edit the values at the top:
 |-----------------|-------------------------------------------------------------------|
 | `SIZE`          | Width of the orb's sphere in pixels (the wings reach further) |
 | `DISTANCE`      | How far from the cursor the orb floats, in pixels                 |
+| `PERCH`         | Where it settles when you stop, in degrees round from the right of the cursor's tip (`-90` is straight above, `90` straight below) |
 | `FOLLOW_MS`     | How lazily it catches up with the cursor (higher means lazier)    |
-| `ORBIT_SECONDS` | How long one circle around the cursor takes when you stop         |
-| `REST_AFTER_MS` | How long without movement before it stops circling and hovers in place (ms) |
 | `SLEEP_AFTER_MS` | How long the cursor has to stay still before the ball closes its eyes (ms) |
 | `TURN`          | How far the ball turns left or right to look at the cursor, in degrees |
 | `TILT`          | How far it tips up or down to look at the cursor, in degrees      |
@@ -108,6 +111,21 @@ Selection stardust: open `selection.js` and edit the values at the top:
 | `SWEEP_MS`     | How long the sparkle takes to sweep from start to end of the selection (ms) |
 | `KEY_PAUSE_MS` | How long to wait after the last key before a keyboard selection sparkles (ms) |
 
+Page-load shooting star: open `loadstar.js` and edit the values at the top:
+
+| Setting        | What it changes                                                   |
+|----------------|-------------------------------------------------------------------|
+| `TOP`          | How far down from the top edge the star travels, in pixels        |
+| `SIZE`         | Star size in pixels                                               |
+| `TAIL`         | Longest the tail gets, in pixels                                  |
+| `CREEP`        | How far across it creeps while the page is still loading, from `0` to `1` |
+| `CREEP_MS`     | How slowly it creeps (higher means slower)                        |
+| `DASH_MS`      | How long the dash takes from the left edge to the right (ms)      |
+| `GIVE_UP_MS`   | How long to wait for a page that never finishes loading before dashing anyway (ms) |
+| `DUST_SPACING` | Pixels the star travels per speck of stardust (smaller means more) |
+| `COLORS`       | Stardust colors                                                   |
+| `GLOW`         | Glow color around the stardust                                    |
+
 Twinkling stars: open `starfield.js` and edit the values at the top:
 
 | Setting       | What it changes                                                    |
@@ -132,6 +150,7 @@ Colors are written as `#rrggbb`.
 - Selection stardust doesn't show for text selected inside input boxes, or in editors that
   draw their own text, such as Google Docs.
 - The twinkling stars and the orb companion don't show over a video playing full screen.
+- A page opened in a background tab gets its shooting star when you first switch to it.
 - The orb companion stays in the main page. When the cursor is over an embedded frame, such as a
   video player, the orb waits at the frame's edge until the cursor comes back.
 
